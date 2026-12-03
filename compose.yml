@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    # Para escaneo mDNS/Bonjour y tabla ARP directo en la LAN (Linux),
+    # reemplazá 'ports' por: network_mode: host
+    environment:
+      - PORT=3000
+    volumes:
+      - ./data:/app/data
+      - ./public/images:/app/public/images
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    restart: unless-stopped

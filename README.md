@@ -68,7 +68,10 @@ AirPortUtility/
 │   └── neofetch_airport.sh   # Utilidad informativa Neofetch para NetBSD evbarm
 ├── PROCESADORES_AIRPORT.md   # Documentación técnica de CPUs ARM, coma flotante y ABIs
 ├── reboot.py                 # Script de reinicio físico de hardware vía ACP (acRB)
-├── package.json              # Configuración y dependencias (v1.7.1)
+├── Dockerfile                # Imagen Node.js 22 Alpine + Python 3 y pycryptodomex
+├── compose.yml               # Orquestación Docker Compose con límites de recursos
+├── .dockerignore             # Exclusiones para compilación de imagen Docker
+├── package.json              # Configuración y dependencias (v1.8.0)
 ├── server.js                 # Servidor Express, escáner mDNS y puente con hardware ACP
 └── README.md                 # Documentación del proyecto
 ```
@@ -100,3 +103,24 @@ ssh AramisAirPort2Gen
 # Reiniciar la estación base físicamente
 python3 reboot.py -t 172.21.5.133 -p juanmaioli506
 ```
+
+---
+
+## 5. 🐳 Docker y Docker Compose
+
+Podés compilar y levantar la aplicación en un contenedor con límites de recursos (`0.5` CPU y `512M` de RAM) usando Docker Compose:
+
+```bash
+# Compilar la imagen y arrancar el contenedor en segundo plano
+docker compose up -d --build
+
+# Ver los logs en vivo
+docker compose logs -f
+
+# Detener y eliminar el contenedor
+docker compose down
+```
+
+La interfaz quedará disponible en `http://localhost:3000` y los datos persistentes se sincronizan automáticamente mediante el volumen `./data`.
+
+> **Nota sobre mDNS/ARP en Linux:** Si necesitás descubrimiento automático Bonjour (`224.0.0.251:5353`) en tu red local desde el contenedor, podés reemplazar `ports` por `network_mode: host` en `compose.yml`.
