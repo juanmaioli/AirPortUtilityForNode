@@ -2,7 +2,7 @@
 
 [Documentación oficial de Apple AirPort](https://support.apple.com/es-es/HT208084)
 
-Recreación web fiel de la clásica aplicación **Utilidad AirPort** (AirPort Utility de Apple OS X) desarrollada en **Node.js** y **Python** para ejecutarse en el navegador en `http://localhost:3000`. Incluye escaneo mDNS/Bonjour en vivo de estaciones base físicas, control y gestión de hardware real mediante el protocolo nativo **ACP** (puerto `5009`), telemetría de clientes conectados en tiempo real, configuración persistente de modo puente en NetBSD, telemetría exacta de almacenamiento USB (**AirDisk**), apagado físico de radio Wi-Fi, utilidades avanzadas en NetBSD (`neofetch`, `arch`, automontaje HFS+) y visualización diagnóstica oficial de Apple.
+Recreación web fiel de la clásica aplicación **Utilidad AirPort** (AirPort Utility de Apple OS X) desarrollada en **Bun** y **Python** para ejecutarse en el navegador en `http://localhost:3000`. Incluye escaneo mDNS/Bonjour en vivo de estaciones base físicas, control y gestión de hardware real mediante el protocolo nativo **ACP** (puerto `5009`), telemetría de clientes conectados en tiempo real, configuración persistente de modo puente en NetBSD, telemetría exacta de almacenamiento USB (**AirDisk**), apagado físico de radio Wi-Fi, utilidades avanzadas en NetBSD (`neofetch`, `arch`, automontaje HFS+) y visualización diagnóstica oficial de Apple.
 
 ---
 
@@ -11,8 +11,8 @@ Recreación web fiel de la clásica aplicación **Utilidad AirPort** (AirPort Ut
 Instalá las dependencias y ejecutá el servidor:
 
 ```bash
-npm install
-npm start
+bun install
+bun start
 ```
 
 Abrí tu navegador web e ingresá a:
@@ -68,10 +68,10 @@ AirPortUtility/
 │   └── neofetch_airport.sh   # Utilidad informativa Neofetch para NetBSD evbarm
 ├── PROCESADORES_AIRPORT.md   # Documentación técnica de CPUs ARM, coma flotante y ABIs
 ├── reboot.py                 # Script de reinicio físico de hardware vía ACP (acRB)
-├── Dockerfile                # Imagen Node.js 22 Alpine + Python 3 y pycryptodomex
+├── Dockerfile                # Imagen Bun 1 Alpine + Python 3 y pycryptodomex
 ├── compose.yml               # Orquestación Docker Compose con límites de recursos
 ├── .dockerignore             # Exclusiones para compilación de imagen Docker
-├── package.json              # Configuración y dependencias (v1.8.0)
+├── package.json              # Configuración y dependencias (v1.9.0)
 ├── server.js                 # Servidor Express, escáner mDNS y puente con hardware ACP
 └── README.md                 # Documentación del proyecto
 ```
@@ -82,10 +82,13 @@ AirPortUtility/
 
 ```bash
 # Iniciar el servidor web
-npm start
+bun start
 
-# Iniciar directamente con Node.js
-node server.js
+# Iniciar en modo desarrollo con recarga automática
+bun dev
+
+# Iniciar directamente con Bun
+bun server.js
 
 # Consultar telemetría de disco USB físico vía ACP
 python3 acp_control.py -a disks -t 172.21.5.133 -p juanmaioli506

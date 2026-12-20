@@ -72,13 +72,13 @@ function getHostNetworkConfig() {
   let dnsSecondary = hostNetworkCache.dnsSecondary || '8.8.8.8';
 
   try {
-    const routeOut = execFile.name ? require('child_process').execSync('ip route show default', { encoding: 'utf-8', timeout: 1500 }) : '';
+    const routeOut = execSync('ip route show default', { encoding: 'utf-8', timeout: 1500 });
     const gwMatch = routeOut.match(/default via ([0-9.]+)/);
     if (gwMatch) gateway = gwMatch[1];
   } catch (_) {}
 
   try {
-    const nmOut = require('child_process').execSync('nmcli -t -f IP4.DNS dev show', { encoding: 'utf-8', timeout: 1500 });
+    const nmOut = execSync('nmcli -t -f IP4.DNS dev show', { encoding: 'utf-8', timeout: 1500 });
     const dnsMatches = [...nmOut.matchAll(/IP4\.DNS\[\d+\]:([0-9.]+)/g)].map(m => m[1]);
     if (dnsMatches.length > 0) dnsPrimary = dnsMatches[0];
     if (dnsMatches.length > 1) dnsSecondary = dnsMatches[1];

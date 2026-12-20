@@ -1,10 +1,11 @@
 {
   "name": "airportutility",
-  "version": "1.8.0",
-  "description": "Versión web para navegador de AirPort Utility (Apple OS X) en Node.js",
+  "version": "1.9.0",
+  "description": "Versión web para navegador de AirPort Utility (Apple OS X) en Bun",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "bun server.js",
+    "dev": "bun --watch server.js"
   },
   "keywords": [
     "airport",

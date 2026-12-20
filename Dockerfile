@@ -1,4 +1,4 @@
-FROM node:22-alpine
+FROM oven/bun:1-alpine
 
 # Instalar Python 3, pycryptodomex y utilidades de red para el protocolo ACP
 RUN apk add --no-cache python3 py3-pip iproute2 iputils \
@@ -8,11 +8,11 @@ RUN apk add --no-cache python3 py3-pip iproute2 iputils \
 
 WORKDIR /app
 
-COPY package.json package-lock.json* ./
-RUN npm install --omit=dev
+COPY package.json bun.lock* ./
+RUN bun install --frozen-lockfile --production
 
 COPY . .
 
 EXPOSE 3000
 
-CMD ["node", "server.js"]
+CMD ["bun", "server.js"]
