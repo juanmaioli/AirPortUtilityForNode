@@ -71,7 +71,7 @@ AirPortUtility/
 ├── Dockerfile                # Imagen Bun 1 Alpine + Python 3 y pycryptodomex
 ├── compose.yml               # Orquestación Docker Compose con límites de recursos
 ├── .dockerignore             # Exclusiones para compilación de imagen Docker
-├── package.json              # Configuración y dependencias (v1.9.0)
+├── package.json              # Configuración y dependencias (v1.9.1)
 ├── server.js                 # Servidor Express, escáner mDNS y puente con hardware ACP
 └── README.md                 # Documentación del proyecto
 ```

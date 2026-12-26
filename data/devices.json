@@ -11,9 +11,68 @@
       "1.1.1.1",
       "8.8.8.8"
     ],
-    "domainName": "local"
+    "domainName": "local",
+    "publicIp": "181.27.209.188",
+    "gateway": "10.1.1.1",
+    "dnsPrimary": "10.1.1.3",
+    "dnsSecondary": "10.1.1.2",
+    "city": "Neuquén",
+    "country": "Argentina",
+    "isp": "Telefonica de Argentina"
   },
   "devices": [
+    {
+      "id": "base-10-1-1-193",
+      "parentId": "internet",
+      "ip": "10.1.1.193",
+      "ipAddress": "10.1.1.193",
+      "lanIp": "10.1.1.193",
+      "wanIp": "10.1.1.193",
+      "name": "AramisAirPort2Gen",
+      "macAddress": "00:1b:63:f3:20:f0",
+      "radioMac": "00:1c:b3:ae:3a:4e",
+      "ssid": "AramisW6-1",
+      "firmwareVersion": "7.8.1",
+      "desc": "Apple Base Station V7.8.1",
+      "model": "extreme_n",
+      "modelName": "AirPort Extreme 802.11n (2.ª gen)",
+      "image": "/images/airport-extreme-n.png",
+      "channel": "11",
+      "status": "normal",
+      "led": "green",
+      "routerMode": "bridge",
+      "wirelessMode": "create",
+      "security": "WPA2 Personal",
+      "fileSharing": false,
+      "disks": [],
+      "clients": [
+        {
+          "mac": "52:9b:33:90:d7:b8",
+          "rssi": -43,
+          "signal": "Excelente (-43 dBm)",
+          "rate": "43 Mbps",
+          "phy": "802.11b/g/n",
+          "band": "5 GHz",
+          "interface": "wlan0",
+          "type": "wireless",
+          "name": "Dispositivo móvil (5 GHz)"
+        }
+      ],
+      "modelIdentifier": "AirPort5,105",
+      "syAP": "105",
+      "isFactoryDefault": false,
+      "hasPublicPassword": false,
+      "ssid5GHz": "AramisW6-1 5GHz",
+      "enable5GHz": false,
+      "channel24": "11",
+      "channel5": "auto",
+      "hiddenNetwork": false,
+      "wirelessPassword": "LasFlores471Neuquen",
+      "dhcpRange": "Desactivado (modo puente)",
+      "adminPassword": "juanmaioli506",
+      "basePassword": "juanmaioli506",
+      "physicalRadioActive": false
+    },
     {
       "id": "base-10-1-1-6",
       "parentId": "internet",
@@ -59,7 +118,8 @@
       "channel5": "auto",
       "hiddenNetwork": false,
       "wirelessPassword": "",
-      "dhcpRange": "10.0.1.2 a 10.0.1.200"
+      "dhcpRange": "10.0.1.2 a 10.0.1.200",
+      "physicalRadioActive": false
     }
   ]
 }
